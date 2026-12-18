@@ -333,40 +333,40 @@ float ee_eval(EEProgram *program, float *input) {
 
     case EEInstrKindAdd: {
       --stack_len;
-      stack[stack_len - 1] = stack[stack_len - 1] + stack[stack_len];
+      stack[stack_len - 1] = stack[stack_len] + stack[stack_len - 1];
     } break;
 
     case EEInstrKindSub: {
       --stack_len;
-      stack[stack_len - 1] = stack[stack_len - 1] - stack[stack_len];
+      stack[stack_len - 1] = stack[stack_len] - stack[stack_len - 1];
     } break;
 
     case EEInstrKindMul: {
       --stack_len;
-      stack[stack_len - 1] = stack[stack_len - 1] * stack[stack_len];
+      stack[stack_len - 1] = stack[stack_len] * stack[stack_len - 1];
     } break;
 
     case EEInstrKindDiv: {
       --stack_len;
-      if (stack[stack_len] == 0.0)
+      if (stack[stack_len - 1] == 0.0)
         stack[stack_len - 1] = 0.0;
       else
-        stack[stack_len - 1] = stack[stack_len - 1] / stack[stack_len];
+        stack[stack_len - 1] = stack[stack_len] / stack[stack_len - 1];
     } break;
 
     case EEInstrKindMod: {
       --stack_len;
-      if (stack[stack_len] == 0.0)
+      if (stack[stack_len - 1] == 0.0)
         stack[stack_len - 1] = 0.0;
       else
-        stack[stack_len - 1] = fmodf(stack[stack_len - 1], stack[stack_len]);
+        stack[stack_len - 1] = fmodf(stack[stack_len], stack[stack_len - 1]);
     } break;
 
     case EEInstrKindLerp: {
       stack_len -= 2;
-      stack[stack_len - 1] = ee_lerp(stack[stack_len - 1],
+      stack[stack_len - 1] = ee_lerp(stack[stack_len + 1],
                                      stack[stack_len],
-                                     stack[stack_len + 1]);
+                                     stack[stack_len - 1]);
     } break;
 
     case EEInstrKindNeg: {
