@@ -7,7 +7,7 @@
 #include <math.h>
 
 #ifndef EE_MAX_TREE_COMPLEXITY
-#define EE_MAX_TREE_COMPLEXITY 128
+#define EE_MAX_TREE_COMPLEXITY 32
 #endif
 
 #ifndef EE_MAX_SUBTREE_COMPLEXITY
@@ -99,6 +99,8 @@ redo:
     } break;
 
     case EEInstrKindParam: {
+      if (params_count == 0)
+        goto redo;
       instr.as.param = ee_random() % params_count;
     } break;
 
