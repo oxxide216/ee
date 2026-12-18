@@ -454,9 +454,10 @@ static void _ee_print(FILE *stream, EEProgram *program, unsigned int *index) {
   } break;
 
   case EEInstrKindNeg: {
-    fputs("-", stream);
+    fputs("-(", stream);
     --*index;
     _ee_print(stream, program, index);
+    fputs(")", stream);
   } break;
 
   case EEInstrKindSin: {
