@@ -186,7 +186,7 @@ int main(void) {
   }
 
   // TODO: customize these via cmd
-  unsigned int generations_count = 16;
+  unsigned int generations_count = 32;
   unsigned int generation_size = 64;
   unsigned int survivors_count = 8;
   EEProgram program =
