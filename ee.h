@@ -401,43 +401,53 @@ static void _ee_print(FILE *stream, EEProgram *program, unsigned int *index) {
   } break;
 
   case EEInstrKindAdd: {
+    fputs("(", stream);
     --*index;
     _ee_print(stream, program, index);
     fputs("+", stream);
     --*index;
     _ee_print(stream, program, index);
+    fputs(")", stream);
   } break;
 
   case EEInstrKindSub: {
+    fputs("(", stream);
     --*index;
     _ee_print(stream, program, index);
     fputs("-", stream);
     --*index;
     _ee_print(stream, program, index);
+    fputs(")", stream);
   } break;
 
   case EEInstrKindMul: {
+    fputs("(", stream);
     --*index;
     _ee_print(stream, program, index);
     fputs("*", stream);
     --*index;
     _ee_print(stream, program, index);
+    fputs(")", stream);
   } break;
 
   case EEInstrKindDiv: {
+    fputs("(", stream);
     --*index;
     _ee_print(stream, program, index);
     fputs("/", stream);
     --*index;
     _ee_print(stream, program, index);
+    fputs(")", stream);
   } break;
 
   case EEInstrKindMod: {
+    fputs("(", stream);
     --*index;
     _ee_print(stream, program, index);
     fputs("%", stream);
     --*index;
     _ee_print(stream, program, index);
+    fputs(")", stream);
   } break;
 
   case EEInstrKindLerp: {
